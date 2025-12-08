@@ -7,7 +7,15 @@ export class OrderService {
   }
 
   async getAll() {
-    return await prisma.order.findMany();
+    return await prisma.order.findMany({
+      include: {
+        customer: true,
+        orderItems: true,
+      },
+      orderBy: {
+        createdAt: 'desc'
+      }
+    });
   }
 
   async getById(id: string) {

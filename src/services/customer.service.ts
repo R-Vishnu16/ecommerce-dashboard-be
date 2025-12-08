@@ -7,7 +7,16 @@ export class CustomerService {
   }
 
   async getAll() {
-    return await prisma.customer.findMany();
+    return await prisma.customer.findMany({
+      include: {
+        _count: {
+          select: { orders: true }
+        }
+      },
+      orderBy: {
+        createdAt: 'desc'
+      }
+    });
   }
 
   async getById(id: string) {
